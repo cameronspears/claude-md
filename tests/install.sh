@@ -9,9 +9,11 @@ config="$HOME/.claude"
 skill="$config/skills/ship"
 mkdir -p "$config"
 echo original > "$config/CLAUDE.md"
+ln "$config/CLAUDE.md" "$root/other rules"
 
 ./install.sh
 cmp CLAUDE.md "$config/CLAUDE.md"
+test "$(cat "$root/other rules")" = original
 test "$(cat "$config"/backups/*)" = original
 test ! -e "$skill"
 
@@ -39,4 +41,24 @@ if ./install.sh --ship-only; then exit 1; fi
 test "$(readlink "$skill")" = "$root/missing"
 if ./install.sh --unknown; then exit 1; fi
 test "$(cat "$config/CLAUDE.md")" = keep
+
+# A failed backup or final rename must leave both settings as they were.
+export HOME="$root/interrupted"
+config="$HOME/.claude"
+skill="$config/skills/ship"
+mkdir -p "$config" "$root/bin"
+echo original > "$config/CLAUDE.md"
+echo occupied > "$config/backups"
+if ./install.sh --with-ship; then exit 1; fi
+test ! -L "$skill"
+mv "$config/backups" "$root/occupied"
+printf '#!/bin/sh\nexit 1\n' > "$root/bin/mv"
+chmod +x "$root/bin/mv"
+if PATH="$root/bin:$PATH" ./install.sh --with-ship; then exit 1; fi
+test ! -L "$skill"
+./install.sh --ship-only
+if PATH="$root/bin:$PATH" ./install.sh --with-ship; then exit 1; fi
+cmp ship/SKILL.md "$skill/SKILL.md"
+test "$(cat "$config/CLAUDE.md")" = original
+test -z "$(find "$config" -name '.CLAUDE.md.*')"
 echo 'Installer checks passed.'

@@ -37,24 +37,52 @@ if [ "$mode" != skill ]; then
   fi
 fi
 
+staged=
+new_link=
+cleanup() {
+  if [ -n "$staged" ] && [ -f "$staged" ]; then
+    if [ -n "$new_link" ] && [ "$(readlink "$new_link")" = "$source_dir" ]; then
+      unlink "$new_link"
+    fi
+    rm -f "$staged"
+  fi
+}
+trap cleanup EXIT
+trap 'exit 1' HUP INT TERM
+
+# Finish both copies before linking Ship. A rename in the same folder replaces
+# only this name, even if a second hard link points to the old instructions.
+if [ "$mode" != skill ]; then
+  mkdir -p "$config"
+  if ! cmp -s CLAUDE.md "$rules"; then
+    staged=$(mktemp "$config/.CLAUDE.md.XXXXXXXX")
+    cp CLAUDE.md "$staged"
+    if [ -f "$rules" ]; then
+      mkdir -p "$config/backups"
+      backup=$(mktemp "$config/backups/CLAUDE.md.XXXXXXXX")
+      if ! cp "$rules" "$backup"; then
+        rm -f "$backup"
+        exit 1
+      fi
+      echo "Saved your previous rules in $backup."
+    fi
+  fi
+fi
 if [ "$mode" != rules ]; then
   mkdir -p "$config/skills"
   if [ ! -L "$skill" ]; then
     ln -s "$source_dir" "$skill"
+    new_link=$skill
   fi
+fi
+if [ -n "$staged" ]; then
+  mv "$staged" "$rules"
+  staged=
+fi
+if [ "$mode" != rules ]; then
   echo "Linked /ship to $source_dir. Keep this folder in place."
 fi
 if [ "$mode" != skill ]; then
-  mkdir -p "$config"
-  if [ -f "$rules" ] && ! cmp -s CLAUDE.md "$rules"; then
-    mkdir -p "$config/backups"
-    backup=$(mktemp "$config/backups/CLAUDE.md.XXXXXXXX")
-    cp "$rules" "$backup"
-    echo "Saved your previous rules in $backup."
-  fi
-  if ! cmp -s CLAUDE.md "$rules"; then
-    cp CLAUDE.md "$rules"
-  fi
   echo "Review 'My gear' in $rules."
 fi
 echo "Start a new Claude Code session."
