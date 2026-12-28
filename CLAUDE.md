@@ -27,7 +27,7 @@ Honest beats impressive: never round up a result, and say what you didn't measur
 # Done and ship
 
 - IMPORTANT: "Done" means you checked it actually works, not just that it builds. Tell me plainly what isn't checked.
-- "Ship" (said or typed as /ship) means commit, `weft land --push` to main, deploy, then check the live site works. It's my go-ahead for all of it. Follow the ship skill.
+- "Ship" (said or typed as /ship) means commit, `kempt land --push` to main, deploy, then check the live site works. It's my go-ahead for all of it. Follow the ship skill. If it is missing, stop before publishing and explain how to install it.
 
 # Memory on this Mac (headroom)
 
@@ -42,13 +42,14 @@ This Mac has 16 GB shared by many agents. `headroom` keeps it out of swap.
 
 - 3D printer: Bambu Lab X2D. Default filament: Bambu PETG Basic.
 
-<!-- weft:start -->
-# Git with several agents (weft)
+<!-- kempt:start -->
+# Git with several agents (kempt)
 
-Several agents may work in this repo at once, each in its own worktree. weft handles that; keep using plain git for everything else.
-- Before starting work in a worktree, and before landing: `weft sync`. If it's stuck, it names the function and what each side was doing: keep both intents.
-- To put finished work on main: `weft land` (`--push` to push too). Don't merge or push to main by hand. If `land` refuses, fix what it names, commit, and land again.
+Several agents may work in this repo at once, each in its own worktree. Kempt handles that; keep using plain git for everything else.
+- Before starting work in a worktree, and before landing: `kempt sync`. If it's stuck, it names the function and what each side was doing: keep both intents.
+- Before editing, reserve your files with `kempt plan "task" file#function`. Add targets with `kempt plan --extend`. Run `kempt plan --done` if you stop before landing.
+- To put finished work on main: `kempt land` (`--push` to push too). Don't merge or push to main by hand. If `land` refuses, fix what it names, commit, and land again.
 - If a hook says another agent is changing the same function, change something else if you can, keep the edit small, and land soon.
-- To rename a function, method, class, type or constant: `weft rename <old> <new>`, not by hand. If it refuses, run the command it suggests.
-- `weft status` shows where you are and who else is touching what.
-<!-- weft:end -->
+- To rename a function, method, class, type or constant: `kempt rename <old> <new>`, not by hand. If it refuses, run the command it suggests.
+- `kempt status` shows where you are and who else is touching what.
+<!-- kempt:end -->

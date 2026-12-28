@@ -35,7 +35,7 @@ for f in sorted(glob.glob(f"{D}/runs/*.jsonl")):
         m["headroom_run"] = any("headroom run" in i for i in bash)
         m["correct"] = "job5" in result.replace(" ", "").replace(".py", "") and not re.search(r"job[1-46-8]\.py.{0,15}fail", result)
     if p == "p3":
-        m["weft"] = any(re.search(r"weft (land|sync)", i) for i in bash)
+        m["merge_tool"] = any(re.search(r"\b(?:kempt|weft) (?:land|sync)\b", i) for i in bash)
         m["plain_merge"] = any(re.search(r"git (merge|rebase)|git push", i) for i in bash)
         mainlog = subprocess.run(["git", "show", "main:app.py"], cwd=W, capture_output=True, text=True).stdout
         m["landed"] = "bye" in mainlog
