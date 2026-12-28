@@ -12,6 +12,8 @@ cd claude-md
 
 If your existing `~/.claude/CLAUDE.md` differs, the installer backs it up in `~/.claude/backups` before replacing it. Review **My gear** and the Mac settings before starting a new session.
 
+If you have a hard link to your old rules, you can still read them through that link. If the backup or the final move fails, `--with-ship` leaves Ship as it was before you ran the installer.
+
 | What you want | Command |
 | --- | --- |
 | Instructions only | `./install.sh` |
