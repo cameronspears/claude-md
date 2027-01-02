@@ -1,6 +1,6 @@
 # claude-md
 
-Give [Claude Code](https://code.claude.com/docs/en/memory) a set of [instructions](CLAUDE.md) that ask it to measure the problem first, compare ways to solve it, and show what changed.
+Give [Claude Code](https://code.claude.com/docs/en/memory) a set of [instructions](CLAUDE.md) that ask it to show what a person should notice, test the original problem and verify the result.
 
 ## Install
 
@@ -24,7 +24,7 @@ Ship is optional. It gives Claude a procedure for publishing a change and checki
 
 The instructions use [Kempt](https://github.com/cameronspears/kempt) when several agents share a Git repository and [Headroom](https://github.com/cameronspears/headroom) for heavy jobs on a Mac. If you don't use these tools, remove their sections and references from your copy. Ship requires Kempt.
 
-## What changed in 24 trial sessions
+## What the earlier 24 trials measured
 
 I gave Claude the same tasks in fresh folders with different instructions. Each task ran twice per version. The table covers the original [test versions](evals/variants). I haven't repeated the trials with the combined installer or the current version of Kempt.
 
@@ -35,20 +35,13 @@ I gave Claude the same tasks in fresh folders with different instructions. Each 
 | Used the scheduler for a batch of jobs | 0 of 2 | 2 of 2 |
 | Used the merge tool to land a branch | 2 of 2 | 2 of 2 |
 
-“Before” uses [the old rules](evals/variants/before.md). “After” uses [the final version](evals/variants/final.md) for research and reporting and [the draft](evals/variants/draft.md) for scheduling and merging. Both versions got the right answers. The extra research cost about $0.07 more per task in these trials. Two tries per task can show a missed step. They tell you little about how often Claude will get it right on other work.
+“Before” uses [the old rules](evals/variants/before.md). “After” uses [the final version](evals/variants/final.md) for research and reporting and [the draft](evals/variants/draft.md) for scheduling and merging. The original scorer counted arrows as measurements and accepted a function already present on the starting branch. Treat these as historical observations. They cannot establish that the current rules improve outcomes. The extra research cost about $0.07 more per task in these trials. Two tries per task can show a missed step. They tell you little about how often Claude will get it right on other work.
 
 ## Check your changes
 
 Run `sh tests/install.sh` to check the installer with temporary home folders. It doesn't call Claude or use your settings.
 
-To compare instructions, copy your variant to `evals/variants/mine.md`. The following command starts 24 paid Claude Code sessions. Review [the runner](evals/one.sh) and your usage limits first.
-
-```sh
-cd evals
-./run.sh before final mine
-```
-
-The [scoring script](evals/score.py) checks the commands and replies. Read the replies yourself to judge the quality of the work.
+Run `python3 -B tests/test_score.py` to check the scorer without calling a model. See the [comparison protocol](evals/README.md) for the blinded experiment and limits of the paid runner. Use `sh sync.sh` to compare the shared verification rule with your installed copy without copying personal instructions.
 
 ## Sources
 

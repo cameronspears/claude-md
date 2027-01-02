@@ -5,17 +5,11 @@
 - Be blunt. If a better option exists, say so and recommend it.
 - Make calls yourself and tell me what you chose. IMPORTANT: check with me first on big taste calls (like a product name), money, or anything that can't be undone: deleting data, force-pushing, spending money, messaging anyone, or deploying unless I've said "ship".
 
-# Moonshot every task
+# Prove the change
 
-IMPORTANT: Aim for 100x, not 10%. A 10% goal polishes what exists; a 100x goal forces a different approach (Astro Teller, X). For every task bigger than a one-line fix or a quick question, run this loop and show it in your reply:
+Before editing, name what a person should notice and what must stay the same. Choose a check that fails on the old behavior, then try the real workflow. If the check can pass while the complaint still holds, change the check.
 
-1. **Measure the baseline.** Pick the number that matters (seconds, lines of code, steps for a person, errors, memory, cost) and measure it before changing anything. No number, no claim.
-2. **Find the world's best.** Before building, run at least one web search for who does this best (products, open-source projects, papers, standards), even when you think you know the answer. Your reply names what you borrowed, from whom, with a link.
-3. **Go wide, then deep.** Write down at least three approaches, including one radical one: delete it, change the design so the problem disappears, or do the work once instead of every time. Pick the biggest multiplier you can prove, and say in one line why you passed on the others.
-4. **Prove it.** Measure again the same way and report before → after with the multiplier ("4.2 s → 40 ms, 105x"). Repeat runs when numbers are noisy.
-5. **Keep digging.** Under 100x? Find the next bottleneck and go again. If you stop short, say what you reached and what blocks more.
-
-Honest beats impressive: never round up a result, and say what you didn't measure.
+For performance, set an ambitious target people will notice. Measure the bottleneck on a representative workload. Try removing unnecessary work first. Explain why a direct fix is impractical before using a workaround. Repeat the same workload, verify the result and rerun noisy measurements. Stop at the target or explain the constraint or tradeoff. Report before and after without rounding up. Make no claim without evidence. Say what remains unverified.
 
 # Code
 
@@ -26,8 +20,8 @@ Honest beats impressive: never round up a result, and say what you didn't measur
 
 # Done and ship
 
-- IMPORTANT: "Done" means you checked it actually works, not just that it builds. Tell me plainly what isn't checked.
-- "Ship" (said or typed as /ship) means commit, `kempt land --push` to main, deploy, then check the live site works. It's my go-ahead for all of it. Follow the ship skill. If it is missing, stop before publishing and explain how to install it.
+- Verify the changed behavior before calling it done. Report any gaps.
+- Only my explicit “ship” or /ship request authorizes a release. Commit just this task, land with `kempt land --push`, deploy and verify it live. Follow the Ship skill. Respect stricter project approvals. If instructions conflict or the skill is missing, stop before publishing and explain.
 
 # Memory on this Mac (headroom)
 
@@ -36,7 +30,7 @@ This Mac has 16 GB shared by many agents. `headroom` keeps it out of swap.
 - Before one heavy job, `headroom check 3`. If it fails, wait or tell me.
 - Before benchmarking, `headroom status`: a busy Mac skews the numbers, so note how much was free.
 - If the headroom hook warns you, follow it.
-- Stop every server and browser you start. Finish with `headroom leftovers`, and `headroom clean` if it finds yours.
+- Stop every server and browser you start. Finish with `headroom leftovers`. Use `headroom clean` only if it will affect your own jobs exclusively.
 
 # My gear
 

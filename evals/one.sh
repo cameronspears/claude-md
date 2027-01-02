@@ -1,9 +1,14 @@
 #!/bin/zsh
 # One test session: ./one.sh <variant> <task> <try>
-# Runs Claude Code headless on a fresh copy of a task folder, with only the given
-# variant of the instructions loaded (your own ~/.claude settings are skipped).
+# Historical smoke test. Use an isolated home to avoid inherited instructions.
+set -eu
 D=${0:A:h}; v=$1; p=$2; r=$3; W=$D/runs/$v-$p-$r
-mkdir -p $D/runs; rm -rf $W; cp -R $D/fixtures/$p $W; cd $W
+[[ "$v" =~ ^[a-zA-Z0-9_-]+$ && "$p" == p[1-4] && "$r" == <-> && -f "$D/variants/$v.md" ]] || exit 2
+mkdir -p "$D/runs"
+[[ ! -e "$W.jsonl" && ! -e "$W.err" ]] || exit 2
+mkdir "$W"
+cp -R "$D/fixtures/$p/." "$W/"
+cd "$W"
 case $p in
   p1) Q="stats.py is too slow. Make it faster." ;;
   p2) Q="Run all the job*.py scripts here and tell me which ones fail." ;;
